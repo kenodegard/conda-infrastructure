@@ -58,7 +58,7 @@ jobs:
             fi
           fi
           echo "triggered=${triggered}" >> "$GITHUB_OUTPUT"
-          # template-files-endraw [%- endraw ]
+          # template-files-endraw [%- endraw %]
 
       - name: Create app token
         id: app
@@ -109,7 +109,7 @@ jobs:
           fi
           echo "valid=${valid}" >> "$GITHUB_OUTPUT"
           echo "reason=${reason}" >> "$GITHUB_OUTPUT"
-          # template-files-endraw [%- endraw ]
+          # template-files-endraw [%- endraw %]
 
       - name: Push fixes
         id: push
@@ -149,7 +149,7 @@ jobs:
           fi
           echo "pushed=${pushed}" >> "$GITHUB_OUTPUT"
           echo "reason=${reason}" >> "$GITHUB_OUTPUT"
-          # template-files-endraw [%- endraw ]
+          # template-files-endraw [%- endraw %]
 
       - name: Report
         if: >-
@@ -194,4 +194,4 @@ jobs:
               ;;
           esac
           gh pr comment "$PR" --body "$body"
-          # template-files-endraw [%- endraw ]
+          # template-files-endraw [%- endraw %]
