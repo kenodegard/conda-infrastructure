@@ -18,6 +18,10 @@ permissions:
 
 jobs:
   check-news:
+    if: >-
+      github.event.action != 'labeled'
+      && github.event.action != 'unlabeled'
+      || github.event.label.name == 'no-news'
     runs-on: ubuntu-slim
     steps:
       - name: Checkout Source
